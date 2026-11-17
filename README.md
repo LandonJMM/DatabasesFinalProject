@@ -109,3 +109,10 @@ Health goals: (should this be sepret?)
 - reducing body fat
 - certain PR?
 - Note: this might be better to just have as a TEXT area in the members table since it would allow for anything 
+
+
+
+
+
+What do we need? 
+- sessions (user interface)
