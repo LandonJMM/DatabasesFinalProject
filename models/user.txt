@@ -1,0 +1,55 @@
+import 'dotenv/config';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { eq } from 'drizzle-orm'
+import { createInterface } from 'node:readline/promises';
+import { stdin, stdout } from 'node:process';
+
+import { usersTable } from './schema';
+
+import { Table } from './table';
+
+import { db, NoInstanceError } from '../defs.ts';
+const bcrypt = exports('bcrypt');
+import { InferSelectModel } from "drizzle-orm";
+import { PgTable } from 'drizzle-orm/pg-core';
+
+// node authentication is not done here ( it will be done as close to the user interaction as posible )
+export class User<T extends PgTable = typeof usersTable> extends Table<T> {
+    protected userData: typeof usersTable.$inferSelect | null; // TODO: check if any is proper
+
+    
+    constructor(table: any = usersTable) { // doesn't add data to the user as that is a async func and cant be done here
+        super(table); // TODO: is this the best method?
+
+        this.userData = null; // makes empty data (data will fill out when login)
+    }
+    
+    public async login(email: string, password: string): Promise<boolean> { // TODO: is boolean the best?
+        const results = await super.get(email, usersTable.email);
+        
+        // check if the output is valid
+        if (results.length = 0) {
+            throw new NoInstanceError("No user with matching email");
+        }else if (results.length > 1) {
+            throw new Error('More than one user with matching email. THIS SHOULD NOT HAPPEN!');
+        }
+
+        this.userData = results[0];
+
+        const validPassword = await bcrypt.compare(
+            password, 
+            this.userData?.password_hash
+        );
+        
+        if (validPassword) {
+            // user has a valid session so return true
+            return true;
+        }
+        return false;
+    }
+
+    //TODO: check what is the null result
+    public getId() {
+        return this.userData?.user_id;
+    }
+}

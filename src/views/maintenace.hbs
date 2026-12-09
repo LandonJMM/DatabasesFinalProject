@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Landon Macdonald's Term Project</title>
+</head>
+
+<body>
+    <h1>Maintenace Page</h1>
+    <hr/>
+    <form action="/maintenacelog" method="post">
+        <div><h2>Enter the details of the maintenace log.</h2></div>
+        <div><input type="text" name="equipmentId" placeholder="Equipment Id" required></div>
+        <div><input type="text" name="logType" placeholder="Log Type (e.g. broken, fixed)" required></div>
+        <div><input type="text" name="notes" placeholder="Notes" required></div>
+        <button type="submit">Submit Log</button>
+    </form>
+
+    <hr/>
+    <form action="/moveequipment" method="post">
+        <div><h2>Enter the details of the equipment to move.</h2></div>
+        <div><input type="text" name="moveEquipmentId" placeholder="Equipment ID"></div>
+        <div><input type="text" name="newRoomNumber" placeholder="New Room Number"></div>
+
+        <button type="submit">Submit Room Change</button>
+    </form>
+
+    <hr/>
+    <h2>Equipment Table</h2>
+
+    <table id="equipment" border="1">
+        <thead>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">ID</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Name</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Status</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Room Number</th>
+        </thead>
+        <tbody>
+            {{#each equipment}}
+            <tr>
+                <td style="padding: 10px; border-right: 1px solid">{{this.equipment_id}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.equipment_name}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.operational_status}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.room_number}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <hr/>
+    <h2>Logs Table</h2>
+    <table id="logs" border="1">
+        <thead>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">ID</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Equipment ID</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Admin ID</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Log Date</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Log Type</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Notes</th>
+        </thead>
+        <tbody>
+            {{#each logs}}
+            <tr>
+                <td style="padding: 10px; border-right: 1px solid">{{this.log_id}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.equipment_id}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.admin_id}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.log_date}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.log_type}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.notes}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</body>

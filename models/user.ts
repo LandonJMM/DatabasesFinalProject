@@ -1,31 +1,52 @@
-import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { eq } from 'drizzle-orm'
-import { createInterface } from 'node:readline/promises';
-import { stdin, stdout } from 'node:process';
+import { Table } from "./table";
+import './schema'
+import { usersTable } from "./schema";
+import { NoInstanceError } from '../defs';
+import {compare} from 'bcrypt';
 
-import { usersTable } from './schema';
 
-import { Table } from './table';
+export class User {
+    public static async login(
+        email: string,
+        password: string
+    ): Promise<boolean> {
+        // check if the user exists
+        const results = await Table.getConditional(
+            email,
+            usersTable.email,
+            usersTable
+        );
 
-import { hash } from '../defs.ts';
+        if (results.length != 1) {
+            // no matching user
+            return false;
+        }
 
-// node authentication is not done here ( it will be done as close to the user interaction as posible )
-class User extends Table<typeof usersTable> {
-    protected user: any[]; // TODO: check if any is proper
-    
-    
-    constructor() { // note that this does not make the data in user
-        super(usersTable); // TODO: is this the best method?
+        // check agaisnt the saved password hash
+        const validPassword = await compare(password, results[0].password_hash);
+        if (validPassword) {
+            // the user has a valid email + password pair
+            return true;
+        }
 
-        this.user = []; // makes empty data (data will fill out when login)
+        //user does not have a vaild password
+        return false;
     }
 
-    protected async login(username: string, password: string): Promise<boolean> { // TODO: is boolean the best?
-        
-        return false; // TODO
+    public static async getId(email: string): Promise<number> {
+        return (await Table.getConditional(
+            email,
+            usersTable.email,
+            usersTable
+        ))[0].user_id;
+    }
+
+    public static async getUserType(id: number): Promise<number> {
+        return (await Table.getConditional(
+            id,
+            usersTable.user_id,
+            usersTable
+        ))[0].user_type;
     }
     
-    // TODO: update data
-
 }

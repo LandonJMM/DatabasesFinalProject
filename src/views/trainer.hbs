@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Landon Macdonald's Term Project</title>
+</head>
+
+<body>
+    <h1>Health and Fitness Club Inc.</h1>
+    <h2>Trainer Page</h2>
+
+    <table id="equipment" border="1">
+        <thead>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Type</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Room Number</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">Start Time</th>
+            <th style="padding: 10px; border-right: 1px solid; border-bottom: 1px solid">End Time</th>
+        </thead>
+        <tbody>
+            {{#each schedule}}
+            <tr>
+                <td style="padding: 10px; border-right: 1px solid">{{this.type}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.room_number}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.start_time}}</td>
+                <td style="padding: 10px; border-right: 1px solid">{{this.end_time}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <hr/>
+    {{!-- <a href="/avaliability">
+        <button type="button">
+            Availability
+        </button>
+    </a> --}}
+    {{!-- <a href="/schedule">
+        <button type="button">
+            Schedule
+        </button>
+    </a> --}}
+    <a href="/memberLookup">
+        <button type="button">
+            Member Lookup
+        </button>
+    </a>
+</body>
+</html>

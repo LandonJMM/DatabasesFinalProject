@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Landon Macdonald's Term Project</title>
+</head>
+
+<body>
+    <h1>Room Booking Page</h1>
+    <hr/>
+    <h2>Fill out the information below.</h2>
+    <form action="roombooking" method="POST">
+        <div><input type="text" name="roomNumber" placeholder="Room Number" required></div>
+        <div>
+            <label for="startTime">Start Time: </label>
+            <input type="datetime-local" name="startTime" required>
+        </div>
+        <div>
+            <label for="endTime">Start Time: </label>
+            <input type="datetime-local" name="endTime" required>
+        </div>
+        <div><input type="radio" name="choice" value="session">Session</div>
+        <div><input type="radio" name="choice" value="class">Class</div>
+        <button type="submit">Book Room</button>
+    </form>
+
+    <hr/>
+    {{#if message}}
+        <p>{{message}}</p>
+    {{/if}}
+</body>
