@@ -4,7 +4,7 @@ import session from 'express-session';
 import path from 'path';
 
 
-import {authenticate, diasplayMain, displaySignUp, registerUser, displayAdmin, isAdmin, isTrainer, isMember, displayMaintenace, roombooking, displayRoomBooking, maintenaceLog, moveEquipment, displayTrainer, memberLookup} from "./index"
+import {authenticate, diasplayMain, displaySignUp, registerMember, displayAdmin, isAdmin, isTrainer, isMember, displayMaintenace, roombooking, displayRoomBooking, maintenaceLog, moveEquipment, displayTrainer, memberLookup, displayMember} from "./index"
 
 const PORT = process.env.PORT || 3000
 const app = express();
@@ -43,14 +43,14 @@ app.get("", diasplayMain);
 
 // allow the user to signup
 app.get("/signup", displaySignUp)
-app.post("/signup", registerUser);
+app.post("/signup", registerMember);
 
 //user must be authenticated to this section
 app.post("/login", authenticate)
 
 // member pages
 app.use(isMember);
-app.get("/member");
+app.get("/member", displayMember);
 
 // trainer pages
 app.use(isTrainer);

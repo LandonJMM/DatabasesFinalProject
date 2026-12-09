@@ -5,7 +5,6 @@ export const usersTable = pgTable('users', {
     first_name: text().notNull(),
     last_name: text().notNull(),
     email: text().notNull().unique(),
-    phone_number: varchar('15').unique(), // note that this can be null (might need to update out of varchar)
     password_hash: varchar('255').notNull(), // do i need to salt? need to make a has function
     user_type: integer().notNull(), // need to decide what means what (should i use text instead of int?)
     birthdate: date().notNull(), // not null for user authentication durring phone calls
@@ -14,15 +13,12 @@ export const usersTable = pgTable('users', {
 
 export const membersTable = pgTable('members', {
     member_id: integer().references(() => usersTable.user_id).primaryKey(),
-    regristraion_date: date().notNull(),
+    regristraion_date: date().defaultNow().notNull(),
     health_goal: text()
-    //billing_date: // how do I do this?
-    //membership teir: // is this needed? 
 });
 
 export const trainersTable = pgTable('trainers', {
     trainer_id: integer().references(() => usersTable.user_id).primaryKey(),
-    // avaliability: 
 });
 
 export const administratorsTable = pgTable('administrators', {
@@ -76,7 +72,6 @@ export const attendeesTable = pgTable('attendees', {
     primaryKey({columns: [table.group_id, table.member_id]})
 ])
 
-//TODO helth metrics and health goals
 export const healthMetricsTable = pgTable('healthMetrics', {
     log_id: integer().primaryKey().generatedAlwaysAsIdentity(),
     member_id: integer().references(() => membersTable.member_id),

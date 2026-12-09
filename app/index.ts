@@ -122,27 +122,44 @@ export function diasplayMain(request: any, response: any, next: any) {
 }
 
 export function displaySignUp(request: any, response: any, next: any) {
-    response.render('signUp');
+    response.render('signup');
 }
 
-export function registerUser(request: any, response: any, next: any) {
+export function displayMember(request: any, response: any, next: any) {
+    response.render('member');
+}
+
+export function registerMember(request: any, response: any, next: any) {
     try {
         const fName = request.body.firstName;
         const lName = request.body.lastName;
         const email = request.body.email;
-        const phoneNum = request.body.phoneNumber; // TODO: can be empty
+        const birthdate = request.body.birthdate;
         const gender = request.body.gender;
         const pass1 = request.body.password;
-        const pass2 = request.body.pass2;
+        const pass2 = request.body.password2;
 
-        // if (pass1 != pass2) throw new Error("passwords must match"); // TODO: better handaling
+        if (pass1 != pass2) {
+            response.render('signup', {
+                message: "passwords must match"
+            })
+        }
+        
+        Member.register(
+            fName,
+            lName,
+            email,
+            pass1,
+            birthdate,
+            gender
+        )
 
-        // // TODO: register
-
-        console.log("Got here");
         response.redirect("/login");
         
     } catch (error) {
+        response.render('signup', {
+            message: "passwords must match"
+        })
         console.log("Error while registering user.");
         // TODO
     }

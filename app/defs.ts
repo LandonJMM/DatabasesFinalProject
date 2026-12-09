@@ -24,6 +24,7 @@ export const db = drizzle(process.env.DATABASE_URL!); // is this bad practice?
 export const ADMIN = 0;
 export const TRAINER = 1;
 export const MEMBER = 2;
+export const SALT_ROUNDS = 10;
 
 
 

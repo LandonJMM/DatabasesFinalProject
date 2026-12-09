@@ -1,6 +1,8 @@
 import { membersTable } from "./schema";
 import { Table } from "./table";
-
+import { usersTable } from "./schema";
+import { hash } from "bcrypt";
+import { MEMBER, SALT_ROUNDS } from "../app/defs";
 
 export class Member {
     public static async isMember(id: number): Promise<boolean> {
@@ -13,9 +15,34 @@ export class Member {
     }
     
     // ----- user regristraition
-    public static async register() {
-        // TODO
-        // adds a new user to the DB
+    public static async register(
+        first_name: string,
+        last_name: string,
+        email: string,
+        password: string,
+        birthdate: string,
+        gender: string
+    ) {
+        const password_hash = await hash(password, SALT_ROUNDS);
+        const userInsert: typeof usersTable.$inferInsert = {
+            first_name: first_name,
+            last_name: last_name,
+            email: email,
+            password_hash: password_hash,
+            user_type: MEMBER,
+            birthdate: birthdate,
+            gender: gender
+        };
+        await Table.add(userInsert, usersTable);
+
+        const memberInsert: typeof membersTable.$inferInsert = {
+            member_id: (await Table.getConditional(
+                email,
+                usersTable.email,
+                usersTable
+            ))[0].user_id
+        };
+        await Table.add(memberInsert, membersTable);
     }
 
     // ------ profile management

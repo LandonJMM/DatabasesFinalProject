@@ -8,7 +8,7 @@ import { AnyPgSelectQueryBuilder, CheckTableLikeSelection, GetPgSetOperators, Lo
 
 import { InferInsertModel } from 'drizzle-orm';
 
-import { db } from '../defs.js';
+import { db } from '../app/defs.js';
 import { PgColumn, PgTable, PgTableWithColumns } from 'drizzle-orm/pg-core';
 // import { usersTable } from './schema';
 // import { getTableConfig, PrimaryKey } from 'drizzle-orm/cockroach-core';
