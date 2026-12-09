@@ -1,7 +1,7 @@
 Info:
   - Author: Landon MacDonald
   - Student ID: 101273035
-  - Video Link: TODO
+  - Video Link: https://youtu.be/QaPAuoWwRE0
 
 Requirements:
   - nodejs and npm needs to be installed on your device 
